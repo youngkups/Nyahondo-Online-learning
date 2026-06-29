@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyahondo High E-learning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-purple: #6f42c1;
+            --dark-purple: #4a148c;
+            --light-purple: #f3e5f5;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --text-muted: #6c757d;
+            --border-color: #e2e8f0;
+            --sidebar-width: 260px;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #f8f9fa;
+            --text-muted: #a0aec0;
+            --border-color: #333333;
+            --light-purple: #32164d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--dark-purple);
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-brand i {
+            color: #d1b3ff;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--primary-purple);
+            color: white;
+        }
+
+        /* Main Content Container */
+        .main-container {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Navbar */
+        .header {
+            background-color: var(--card-bg);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle, .notif-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* Dynamic Pages Styling */
+        .page {
+            padding: 30px;
+            display: none;
+            flex-grow: 1;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: var(--primary-purple);
+        }
+
+        /* Dashboard App Grid Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .dash-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .dash-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-purple);
+        }
+
+        .dash-card i {
+            font-size: 2.5rem;
+            color: var(--primary-purple);
+            margin-bottom: 15px;
+        }
+
+        /* Forms Layout */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border-radius: 6px;
+        }
+
+        .btn {
+            background-color: var(--primary-purple);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-purple);
+        }
+
+        /* Search Results Panel */
+        .search-filters {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        .meta-tag {
+            background-color: var(--light-purple);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        /* Project Structural Details Breakdown */
+        .project-details {
+            border-top: 1px dashed var(--border-color);
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .section-block {
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-weight: 600;
+            color: var(--primary-purple);
+            margin-bottom: 30px5px;
+        }
+
+        /* Responsive Design Rules */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            .main-container {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Nyasco E-learning</span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active" onclick="switchPage('dashboard')"><i class="fa-solid fa-house"></i> Dashboard</li>
+            <li class="nav-item" onclick="switchPage('projects')"><i class="fa-solid fa-diagram-project"></i> Projects System</li>
+            <li class="nav-item" onclick="switchPage('books')"><i class="fa-solid fa-book"></i> Books Library</li>
+            <li class="nav-item" onclick="switchPage('teacher-portal')"><i class="fa-solid fa-chalkboard-user"></i> Teacher Portal</li>
+            <li class="nav-item" onclick="switchPage('announcements')"><i class="fa-solid fa-bullhorn"></i> Notices</li>
+            <li class="nav-item" onclick="switchPage('timetable')"><i class="fa-solid fa-calendar-days"></i> Timetable</li>
+        </ul>
+    </nav>
+
+    <div class="main-container">
+        <header class="header">
+            <h1 style="font-size: 1.3rem;" id="page-title">Home Dashboard</h1>
+            <div class="user-controls">
+                <button class="notif-btn" onclick="alert('System Notification: Welcome to Nyahondo High Application Portal!')"><i class="fa-solid fa-bell"></i></button>
+                <button class="theme-toggle" onclick="toggleDarkMode()"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </header>
+
+        <main id="dashboard" class="page active">
+            <div style="background-color: var(--light-purple); padding: 30px; border-radius: 12px; margin-bottom: 25px;">
+                <h2 style="margin: 0;">Welcome to Nyahondo High E-learning Center</h2>
+                <p style="margin-top: 5px; color: var(--text-muted);">Access syllabus resources, review school projects, guidelines, and study notices flawlessly.</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="dash-card" onclick="switchPage('projects')">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <h3>Projects</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; margin-top:5px;">Explore student archives</p>
+                </div>
+                <div class="dash-card" onclick="switchPage('books')">
+                    <i class="fa-solid fa-book"></i>
+                    <h3>Books & Notes</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; margin-top:5px;">Read uploaded materials</p>
+                </div>
+                <div class="dash-card" onclick="alert('Assignments feature coming soon!')">
+                    <i class="fa-solid fa-file-pen"></i>
+                    <h3>Assignments</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; margin-top:5px;">Submit coursework files</p>
+                </div>
+                <div class="dash-card" onclick="switchPage('teacher-portal')">
+                    <i class="fa-solid fa-lock"></i>
+                    <h3>Teacher Portal</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; margin-top:5px;">Upload curriculum notes</p>
+                </div>
+            </div>
+        </main>
+
+        <main id="projects" class="page">
+            <h2>Intelligent Project Search</h2>
+            <div class="search-filters">
+                <input type="text" id="searchKeyword" class="form-control" placeholder="Keywords (e.g. Adjectives)..." oninput="executeProjectSearch()">
+                <select id="searchSubject" class="form-control" onchange="executeProjectSearch()">
+                    <option value="">All Subjects</option>
+                    <option value="English Language">English Language</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Science">Science</option>
+                </select>
+                <select id="searchForm" class="form-control" onchange="executeProjectSearch()">
+                    <option value="">All Form Levels</option>
+                    <option value="Form 1">Form 1</option>
+                    <option value="Form 2">Form 2</option>
+                    <option value="Form 3">Form 3</option>
+                    <option value="Form 4">Form 4</option>
+                </select>
+            </div>
+
+            <div id="projectResultsContainer">
+                </div>
+        </main>
+
+        <main id="books" class="page">
+            <h2>Digital Books Library</h2>
+            <div class="search-filters">
+                <input type="text" id="bookSearchInput" class="form-control" placeholder="Search by author or title..." oninput="filterBooks()">
+                <select id="bookFormFilter" class="form-control" onchange="filterBooks()">
+                    <option value="">All Form Levels</option>
+                    <option value="Form 1">Form 1</option>
+                    <option value="Form 2">Form 2</option>
+                </select>
+            </div>
+            <div id="booksGrid" class="dashboard-grid">
+                </div>
+        </main>
+
+        <main id="teacher-portal" class="page">
+            <div id="portal-lock-screen">
+                <h2>Secure Teacher Authentication</h2>
+                <div style="max-width: 400px; background-color: var(--card-bg); padding: 25px; border-radius: 10px; border:1px solid var(--border-color);">
+                    <div class="form-group">
+                        <label for="portalPassword">Enter Secure Teacher Password:</label>
+                        <input type="password" id="portalPassword" class="form-control" placeholder="••••••••">
+                    </div>
+                    <button class="btn" onclick="verifyTeacherAccess()">Verify Access</button>
+                </div>
+            </div>
+
+            <div id="portal-dashboard-screen" style="display: none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                    <h2>Teacher Administration Control Panel</h2>
+                    <button class="btn" style="background-color:#dc3545;" onclick="logoutTeacher()">Lock Portal</button>
+                </div>
+
+                <div style="background-color: var(--card-bg); padding: 25px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 25px;">
+                    <h3>Upload New Learning Materials</h3>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:15px;">
+                        <div class="form-group">
+                            <label>Material Type</label>
+                            <select id="uploadType" class="form-control">
+                                <option value="book">Book Library PDF</option>
+                                <option value="project">Project Resource Guideline</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" id="uploadTitle" class="form-control" placeholder="e.g. Understanding Verbs Layout">
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" id="uploadSubject" class="form-control" placeholder="English Language">
+                        </div>
+                        <div class="form-group">
+                            <label>Form Level</label>
+                            <select id="uploadForm" class="form-control">
+                                <option value="Form 1">Form 1</option>
+                                <option value="Form 2">Form 2</option>
+                                <option value="Form 3">Form 3</option>
+                                <option value="Form 4">Form 4</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Short Content Description / Text Summary</label>
+                        <textarea id="uploadDescription" rows="3" class="form-control" placeholder="Provide background data, goals, guidelines parameters context here..."></textarea>
+                    </div>
+                    <button class="btn" onclick="handleTeacherUploadSubmit()">Publish Content Item</button>
+                </div>
+            </div>
+        </main>
+
+        <main id="announcements" class="page">
+            <h2>School Notice Board</h2>
+            <div style="background-color: var(--card-bg); border-left: 5px solid var(--primary-purple); padding: 20px; border-radius: 4px; margin-bottom: 15px;">
+                <h4>Mid-Term
